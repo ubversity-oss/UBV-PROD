@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>חנות UBV | יו.בי.וי. מייזמים חינוכיים</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Heebo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heebo: ['Heebo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0091D5',
+                            blueHover: '#007AB3',
+                            blueLight: '#E8F5FC',
+                            slate: '#435048',
+                            slateLight: '#5E6E64',
+                            bg: '#F7F9FA',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #F7F9FA;
+            color: #435048;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Accessibility Focus & Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            right: 16px;
+            z-index: 9999;
+            background: #0091D5;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: top 0.2s;
+        }
+        .skip-link:focus {
+            top: 16px;
+            outline: 3px solid #1e293b;
+            outline-offset: 2px;
+        }
+        :focus-visible {
+            outline: 3px solid #0091D5 !important;
+            outline-offset: 2px !important;
+        }
+
+        /* Accessibility Modes */
+        html.a11y-grayscale {
+            filter: grayscale(100%);
+        }
+        html.a11y-high-contrast body,
+        html.a11y-high-contrast header,
+        html.a11y-high-contrast section,
+        html.a11y-high-contrast footer,
+        html.a11y-high-contrast article,
+        html.a11y-high-contrast #product-modal > div,
+        html.a11y-high-contrast #a11y-statement-modal > div,
+        html.a11y-high-contrast #cart-drawer > div,
+        html.a11y-high-contrast #a11y-panel {
+            background-color: #000000 !important;
+            color: #FFFF00 !important;
+            border-color: #FFFF00 !important;
+        }
+        html.a11y-high-contrast h1,
+        html.a11y-high-contrast h2,
+        html.a11y-high-contrast h3,
+        html.a11y-high-contrast h4,
+        html.a11y-high-contrast p,
+        html.a11y-high-contrast span,
+        html.a11y-high-contrast li,
+        html.a11y-high-contrast label {
+            color: #FFFF00 !important;
+        }
+        html.a11y-high-contrast a,
+        html.a11y-high-contrast button {
+            background-color: #000000 !important;
+            color: #00FFFF !important;
+            border: 1px solid #00FFFF !important;
+        }
+        html.a11y-highlight-links a {
+            text-decoration: underline !important;
+            text-decoration-thickness: 3px !important;
+            background-color: #FEF08A !important;
+            color: #000000 !important;
+            padding: 0 2px;
+        }
+        html.a11y-readable-font body {
+            font-family: Arial, Helvetica, sans-serif !important;
+            letter-spacing: 0.03em;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand-blueLight selection:text-brand-blue">
+
+    <!-- Skip to Main Content -->
+    <a href="#main-content" class="skip-link">דילוג לתוכן המרכזי</a>
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200/80 sticky top-0 z-40 shadow-sm" role="banner">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="./" class="flex items-center gap-3 text-right group focus:outline-none">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0">
+                    <img id="header-logo-img" src="./ubv-logo.png" alt="לוגו UBV - יו.בי.וי. מייזמים חינוכיים"
+                         class="w-full h-full object-contain"
+                         onerror="this.classList.add('hidden'); document.getElementById('header-logo-svg').classList.remove('hidden');">
+                    <svg id="header-logo-svg" class="hidden w-full h-full" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="לוגו UBV">
+                        <path d="M12 52C38 56 68 72 88 98C62 84 34 78 12 80V52Z" fill="#0091D5"/>
+                        <path d="M188 52C162 56 132 72 112 98C138 84 166 78 188 80V52Z" fill="#0091D5"/>
+                        <path d="M26 42C52 47 76 62 94 90C72 74 48 68 26 70V42Z" fill="#435048"/>
+                        <path d="M174 42C148 47 124 62 106 90C128 74 152 68 174 70V42Z" fill="#435048"/>
+                        <path d="M100 128C82 106 58 94 40 90V36C62 42 84 56 100 78C116 56 138 42 160 36V90C142 94 118 106 100 128Z" fill="#0091D5"/>
+                        <path d="M100 128C98 108 94 96 86 82C92 88 96 92 98 98C98 84 95 72 89 60C95 68 98 76 100 84C102 72 106 60 114 48C108 62 105 76 104 90C108 82 114 76 122 70C112 82 106 96 104 124L100 128Z" fill="#FFFFFF"/>
+                        <ellipse cx="78" cy="60" rx="6" ry="3.5" transform="rotate(-35 78 60)" fill="#FFFFFF"/>
+                        <ellipse cx="64" cy="54" rx="6" ry="3.5" transform="rotate(-25 64 54)" fill="#FFFFFF"/>
+                        <ellipse cx="56" cy="68" rx="6" ry="3.5" transform="rotate(-15 56 68)" fill="#FFFFFF"/>
+                        <ellipse cx="72" cy="76" rx="6" ry="3.5" transform="rotate(-20 72 76)" fill="#FFFFFF"/>
+                        <ellipse cx="122" cy="58" rx="6" ry="3.5" transform="rotate(35 122 58)" fill="#FFFFFF"/>
+                        <ellipse cx="136" cy="54" rx="6" ry="3.5" transform="rotate(25 136 54)" fill="#FFFFFF"/>
+                        <ellipse cx="144" cy="68" rx="6" ry="3.5" transform="rotate(15 144 68)" fill="#FFFFFF"/>
+                        <ellipse cx="126" cy="78" rx="6" ry="3.5" transform="rotate(20 126 78)" fill="#FFFFFF"/>
+                        <ellipse cx="100" cy="24" rx="4.5" ry="9" fill="#0091D5"/>
+                        <ellipse cx="84" cy="30" rx="4.5" ry="8.5" transform="rotate(-25 84 30)" fill="#0091D5"/>
+                        <ellipse cx="116" cy="30" rx="4.5" ry="8.5" transform="rotate(25 116 30)" fill="#0091D5"/>
+                        <ellipse cx="69" cy="38" rx="4" ry="7.5" transform="rotate(-40 69 38)" fill="#0091D5"/>
+                        <ellipse cx="131" cy="38" rx="4" ry="7.5" transform="rotate(40 131 38)" fill="#0091D5"/>
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-2xl font-extrabold tracking-tight text-brand-slate group-hover:text-brand-blue transition-colors">חנות UBV</span>
+                        <span class="hidden sm:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-brand-blueLight text-brand-blue">חנות רשמית</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-brand-slateLight font-medium">יו.בי.וי. מייזמים חינוכיים</p>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-3">
+                <!-- Trust Badge (Desktop) -->
+                <div class="hidden md:flex items-center gap-2 text-xs font-semibold text-brand-slateLight bg-slate-50 border border-slate-200/80 px-3.5 py-2 rounded-xl">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-brand-blue" aria-hidden="true"></i>
+                    <span>סליקה מאובטחת | UPAY &amp; Invoice4U</span>
+                </div>
+
+                <!-- Cart Button -->
+                <button type="button" onclick="openCart()" aria-label="פתיחת סל קניות"
+                        class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-bold text-sm shadow-sm transition-colors">
+                    <i data-lucide="shopping-cart" class="w-5 h-5" aria-hidden="true"></i>
+                    <span class="hidden sm:inline">סל קניות</span>
+                    <span id="cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-white text-brand-blue text-xs font-extrabold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1 w-full" tabindex="-1">
+        <!-- Hero Banner -->
+        <section class="bg-white border-b border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="max-w-2xl text-center md:text-right">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blueLight text-brand-blue text-xs font-bold mb-4">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span>כלים מתקדמים ללמידה, רובוטיקה וחשיבה</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-slate tracking-tight leading-tight">
+                        החנות החינוכית של <span class="text-brand-blue">UBV</span>
+                    </h1>
+                    <p class="mt-4 text-base sm:text-lg text-brand-slateLight leading-relaxed">
+                        מבחר מוקפד של רובוטים חינוכיים, ערכות מדע, STEAM ומשחקי חשיבה איכותיים למוסדות חינוך, מורים והורים. רכישה מאובטחת וחשבונית דיגיטלית ישירות דרך UPAY ו-Invoice4U.
+                    </p>
+                    <div class="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs sm:text-sm text-brand-slateLight font-medium">
+                        <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-brand-blue" aria-hidden="true"></i> תשלום מאובטח</span>
+                        <span class="flex items-center gap-1.5"><i data-lucide="file-text" class="w-4 h-4 text-brand-blue" aria-hidden="true"></i> חשבונית מס קבלה</span>
+                        <span class="flex items-center gap-1.5"><i data-lucide="truck" class="w-4 h-4 text-brand-blue" aria-hidden="true"></i> משלוח מהיר לכל הארץ</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center justify-center w-48 h-48 rounded-3xl bg-brand-blueLight/60 border border-brand-blue/15 p-6 shadow-inner shrink-0" aria-hidden="true">
+                    <img src="./ubv-logo.png" alt="" class="w-full h-full object-contain"
+                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <svg class="hidden w-full h-full" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 52C38 56 68 72 88 98C62 84 34 78 12 80V52Z" fill="#0091D5"/>
+                        <path d="M188 52C162 56 132 72 112 98C138 84 166 78 188 80V52Z" fill="#0091D5"/>
+                        <path d="M26 42C52 47 76 62 94 90C72 74 48 68 26 70V42Z" fill="#435048"/>
+                        <path d="M174 42C148 47 124 62 106 90C128 74 152 68 174 70V42Z" fill="#435048"/>
+                        <path d="M100 128C82 106 58 94 40 90V36C62 42 84 56 100 78C116 56 138 42 160 36V90C142 94 118 106 100 128Z" fill="#0091D5"/>
+                        <path d="M100 128C98 108 94 96 86 82C92 88 96 92 98 98C98 84 95 72 89 60C95 68 98 76 100 84C102 72 106 60 114 48C108 62 105 76 104 90C108 82 114 76 122 70C112 82 106 96 104 124L100 128Z" fill="#FFFFFF"/>
+                        <ellipse cx="78" cy="60" rx="6" ry="3.5" transform="rotate(-35 78 60)" fill="#FFFFFF"/>
+                        <ellipse cx="64" cy="54" rx="6" ry="3.5" transform="rotate(-25 64 54)" fill="#FFFFFF"/>
+                        <ellipse cx="56" cy="68" rx="6" ry="3.5" transform="rotate(-15 56 68)" fill="#FFFFFF"/>
+                        <ellipse cx="72" cy="76" rx="6" ry="3.5" transform="rotate(-20 72 76)" fill="#FFFFFF"/>
+                        <ellipse cx="122" cy="58" rx="6" ry="3.5" transform="rotate(35 122 58)" fill="#FFFFFF"/>
+                        <ellipse cx="136" cy="54" rx="6" ry="3.5" transform="rotate(25 136 54)" fill="#FFFFFF"/>
+                        <ellipse cx="144" cy="68" rx="6" ry="3.5" transform="rotate(15 144 68)" fill="#FFFFFF"/>
+                        <ellipse cx="126" cy="78" rx="6" ry="3.5" transform="rotate(20 126 78)" fill="#FFFFFF"/>
+                        <ellipse cx="100" cy="24" rx="4.5" ry="9" fill="#0091D5"/>
+                        <ellipse cx="84" cy="30" rx="4.5" ry="8.5" transform="rotate(-25 84 30)" fill="#0091D5"/>
+                        <ellipse cx="116" cy="30" rx="4.5" ry="8.5" transform="rotate(25 116 30)" fill="#0091D5"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Grid Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" aria-labelledby="products-heading">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8">
+                <div>
+                    <h2 id="products-heading" class="text-2xl font-bold text-brand-slate">המוצרים שלנו</h2>
+                    <p id="store-count-label" class="text-sm text-brand-slateLight mt-1" aria-live="polite">טוען מוצרים...</p>
+                </div>
+            </div>
+
+            <!-- Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 fade-in">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="store-empty" class="hidden text-center py-20 bg-white rounded-2xl border border-dashed border-slate-300">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-brand-blueLight flex items-center justify-center text-brand-blue">
+                    <i data-lucide="package-open" class="w-8 h-8" aria-hidden="true"></i>
+                </div>
+                <h3 class="text-xl font-bold text-brand-slate">אין מוצרים להצגה כרגע</h3>
+                <p class="text-sm text-brand-slateLight mt-2">אנא חזרו בקרוב להתעדכן במוצרים חדשים.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto" role="contentinfo">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <!-- Brand & About -->
+                <div>
+                    <h3 class="text-lg font-bold text-brand-slate">UBV - יו.בי.וי. מייזמים חינוכיים</h3>
+                    <p class="text-sm text-brand-slateLight mt-2 leading-relaxed">
+                        כלים מתקדמים ללמידה, רובוטיקה, מדע וחשיבה למוסדות חינוך, מורים והורים.
+                    </p>
+                    <a href="https://www.ubvonline.com/" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-brand-blue hover:text-brand-blueHover transition-colors">
+                        <span>להיכרות מעמיקה בקרו באתר: Ubvonline.com</span>
+                        <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-2.5 text-sm text-brand-slate">
+                    <h4 class="font-bold text-brand-slate mb-3">יצירת קשר</h4>
+                    <a href="tel:0542424647" class="flex items-center gap-2 hover:text-brand-blue transition-colors" aria-label="התקשרו אלינו למספר 054-2424647">
+                        <i data-lucide="phone" class="w-4 h-4 text-brand-blue shrink-0" aria-hidden="true"></i>
+                        <span dir="ltr">054-2424647</span>
+                    </a>
+                    <a href="mailto:Ubv.desk@gmail.com" class="flex items-center gap-2 hover:text-brand-blue transition-colors" aria-label="שלחו מייל אל Ubv.desk@gmail.com">
+                        <i data-lucide="mail" class="w-4 h-4 text-brand-blue shrink-0" aria-hidden="true"></i>
+                        <span dir="ltr">Ubv.desk@gmail.com</span>
+                    </a>
+                    <div class="flex items-center gap-2 text-brand-slateLight">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-brand-blue shrink-0" aria-hidden="true"></i>
+                        <span>היצירה 19, א.ת. רחובות</span>
+                    </div>
+                </div>
+
+                <!-- Security Badges & Accessibility Statement Link -->
+                <div class="md:text-left">
+                    <h4 class="font-bold text-brand-slate mb-3">רכישה מאובטחת ונגישות</h4>
+                    <div class="flex flex-wrap md:justify-end items-center gap-2 text-xs">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 font-semibold text-brand-slate">UPAY</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 font-semibold text-brand-slate">Invoice4U</span>
+                    </div>
+                    <div class="mt-3">
+                        <button type="button" onclick="openA11yStatement()" class="text-sm font-semibold text-brand-blue hover:underline">
+                            הצהרת נגישות
+                        </button>
+                    </div>
+                    <p class="text-xs text-brand-slateLight mt-2">
+                        © 2026 UBV - יו.בי.וי. מייזמים חינוכיים
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm justify-start" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col fade-in">
+            <!-- Cart Header -->
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shopping-cart" class="w-5 h-5 text-brand-blue" aria-hidden="true"></i>
+                    <h2 id="cart-title" class="text-xl font-extrabold text-brand-slate">סל הקניות שלך</h2>
+                </div>
+                <button type="button" onclick="closeCart()" aria-label="סגור סל קניות"
+                        class="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-brand-slate">
+                    <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items -->
+            <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Cart Footer -->
+            <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+                <div class="flex items-center justify-between text-lg font-extrabold text-brand-slate">
+                    <span>סה"כ לתשלום:</span>
+                    <span id="cart-total" class="text-brand-blue">₪0</span>
+                </div>
+
+                <!-- Customer Details Form (shown when cart is not empty) -->
+                <div id="checkout-form" class="hidden space-y-2 pt-2 border-t border-slate-200/80">
+                    <p class="text-xs font-bold text-brand-slate">פרטים להפקת חשבונית ומעבר לתשלום:</p>
+                    <input type="text" id="cust-name" placeholder="שם מלא *" autocomplete="name"
+                           class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="tel" id="cust-phone" placeholder="טלפון *" autocomplete="tel" dir="ltr"
+                               class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl text-right focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none">
+                        <input type="email" id="cust-email" placeholder="דוא&quot;ל *" autocomplete="email" dir="ltr"
+                               class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl text-right focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none">
+                    </div>
+                    <p id="checkout-error" class="hidden text-xs font-semibold text-red-600"></p>
+                </div>
+
+                <div id="cart-actions" class="space-y-2">
+                    <!-- Dynamic checkout buttons -->
+                </div>
+                <button type="button" onclick="clearCart()" id="clear-cart-btn" class="hidden w-full text-xs text-slate-500 hover:text-red-600 font-semibold py-1">
+                    ריקון הסל
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] hidden bg-brand-slate text-white px-5 py-2.5 rounded-full shadow-xl text-sm font-bold flex items-center gap-2 fade-in" role="status" aria-live="polite">
+        <i data-lucide="check-circle" class="w-4 h-4 text-green-400" aria-hidden="true"></i>
+        <span id="toast-text">המוצר נוסף לסל!</span>
+    </div>
+
+    <!-- Floating Accessibility Widget -->
+    <div class="fixed bottom-5 left-5 z-40 flex flex-col items-start">
+        <div id="a11y-panel" class="hidden mb-3 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 fade-in" role="region" aria-label="תפריט נגישות">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                <h3 class="font-bold text-brand-slate text-base flex items-center gap-2">
+                    <i data-lucide="accessibility" class="w-5 h-5 text-brand-blue" aria-hidden="true"></i>
+                    <span>התאמות נגישות</span>
+                </h3>
+                <button type="button" onclick="toggleA11yPanel()" aria-label="סגור תפריט נגישות"
+                        class="w-7 h-7 rounded-full hover:bg-slate-100 flex items-center justify-center text-brand-slate">
+                    <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                <button type="button" onclick="changeFontSize(1)" class="p-2.5 rounded-xl bg-slate-50 hover:bg-brand-blueLight hover:text-brand-blue border border-slate-200 flex flex-col items-center gap-1 transition-colors">
+                    <span class="text-base font-extrabold">A+</span>
+                    <span>הגדל טקסט</span>
+                </button>
+                <button type="button" onclick="changeFontSize(-1)" class="p-2.5 rounded-xl bg-slate-50 hover:bg-brand-blueLight hover:text-brand-blue border border-slate-200 flex flex-col items-center gap-1 transition-colors">
+                    <span class="text-sm font-extrabold">A-</span>
+                    <span>הקטן טקסט</span>
+                </button>
+                <button type="button" onclick="toggleA11yClass('a11y-high-contrast')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-brand-blueLight hover:text-brand-blue border border-slate-200 flex flex-col items-center gap-1 transition-colors">
+                    <i data-lucide="contrast" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>ניגודיות גבוהה</span>
+                </button>
+                <button type="button" onclick="toggleA11yClass('a11y-grayscale')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-brand-blueLight hover:text-brand-blue border border-slate-200 flex flex-col items-center gap-1 transition-colors">
+                    <i data-lucide="eye-off" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>גווני אפור</span>
+                </button>
+                <button type="button" onclick="toggleA11yClass('a11y-highlight-links')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-brand-blueLight hover:text-brand-blue border border-slate-200 flex flex-col items-center gap-1 transition-colors">
+                    <i data-lucide="link" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>הדגש קישורים</span>
+                </button>
+                <button type="button" onclick="toggleA11yClass('a11y-readable-font')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-brand-blueLight hover:text-brand-blue border border-slate-200 flex flex-col items-center gap-1 transition-colors">
+                    <i data-lucide="type" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>גופן קריא</span>
+                </button>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+                <button type="button" onclick="resetA11y()" class="text-red-600 hover:underline font-semibold">
+                    איפוס הגדרות
+                </button>
+                <button type="button" onclick="openA11yStatement()" class="text-brand-blue hover:underline font-semibold">
+                    הצהרת נגישות
+                </button>
+            </div>
+        </div>
+        <button type="button" id="a11y-toggle-btn" onclick="toggleA11yPanel()" aria-expanded="false" aria-controls="a11y-panel" aria-label="פתיחת תפריט נגישות"
+                class="w-12 h-12 rounded-full bg-brand-blue hover:bg-brand-blueHover text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105">
+            <i data-lucide="accessibility" class="w-6 h-6" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl fade-in relative max-h-[90vh] flex flex-col">
+            <button type="button" onclick="closeProductModal()" aria-label="סגור חלון מוצר"
+                    class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-white shadow-md flex items-center justify-center text-brand-slate transition-colors">
+                <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+            <div class="overflow-y-auto">
+                <div class="bg-slate-50 h-64 sm:h-80 flex items-center justify-center p-6 border-b border-slate-100">
+                    <img id="modal-img" src="" alt="" class="max-h-full max-w-full object-contain rounded-lg">
+                </div>
+                <div class="p-6 sm:p-8">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-blueLight text-brand-blue"></span>
+                        <span id="modal-provider" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-brand-slate"></span>
+                    </div>
+                    <h3 id="modal-title" class="text-2xl font-extrabold text-brand-slate"></h3>
+                    <div id="modal-price" class="text-2xl sm:text-3xl font-extrabold text-brand-blue mt-2"></div>
+                    <p id="modal-desc" class="text-brand-slateLight mt-4 leading-relaxed whitespace-pre-line"></p>
+                    <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                        <button type="button" id="modal-add-cart-btn"
+                                class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-blueLight hover:bg-brand-blue hover:text-white text-brand-blue font-bold text-base transition-colors">
+                            <i data-lucide="shopping-cart" class="w-4 h-4" aria-hidden="true"></i>
+                            <span>הוספה לסל</span>
+                        </button>
+                        <a id="modal-pay-btn" href="#" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-bold text-base shadow-sm transition-colors">
+                            <i data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i>
+                            <span>לרכישה ישירה</span>
+                            <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accessibility Statement Modal -->
+    <div id="a11y-statement-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="a11y-statement-title">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl fade-in relative max-h-[90vh] flex flex-col">
+            <button type="button" onclick="closeA11yStatement()" aria-label="סגור הצהרת נגישות"
+                    class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-white shadow-md flex items-center justify-center text-brand-slate transition-colors">
+                <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+            <div class="overflow-y-auto p-6 sm:p-8 text-sm leading-relaxed text-brand-slateLight space-y-4">
+                <h2 id="a11y-statement-title" class="text-2xl font-extrabold text-brand-slate">הצהרת נגישות – חנות UBV</h2>
+                <p>
+                    אנו ב-<strong>UBV - יו.בי.וי. מייזמים חינוכיים</strong> רואים חשיבות רבה במתן שירות שוויוני ונגיש לכלל לקוחותינו, לרבות אנשים עם מוגבלות, ופועלים בהתאם להוראות חוק שוויון זכויות לאנשים עם מוגבלות, התשנ"ח–1998 ותקנותיו.
+                </p>
+                <h3 class="text-base font-bold text-brand-slate pt-2">רמת הנגישות באתר</h3>
+                <p>
+                    אתר זה הותאם לדרישות תקן ישראלי <strong>ת"י 5568</strong> לנגישות תכנים באינטרנט ברמת <strong>AA</strong> ולמסמך <strong>WCAG 2.0</strong> הבינלאומי.
+                </p>
+                <h3 class="text-base font-bold text-brand-slate pt-2">אמצעי הנגישות המוטמעים באתר</h3>
+                <ul class="list-disc list-inside space-y-1">
+                    <li>קישור <strong>"דילוג לתוכן המרכזי"</strong> למשתמשי מקלדת וקוראי מסך.</li>
+                    <li>תמיכה בניווט מלא באמצעות מקלדת (מקשי <code>Tab</code>, <code>Enter</code> ו-<code>Escape</code>) ומסגרות פוקוס ברורות.</li>
+                    <li>תפריט נגישות צף המאפשר: הגדלה והקטנה של גופן, מצב ניגודיות גבוהה, גווני אפור, הדגשת קישורים ומעבר לגופן קריא.</li>
+                    <li>תגיות חלופיות (<code>alt</code>) לתמונות וכותרות סמנטיות לשימוש תקין בתוכנות קורא מסך.</li>
+                </ul>
+                <h3 class="text-base font-bold text-brand-slate pt-2">פנייה לרכז הנגישות</h3>
+                <p>
+                    אם נתקלתם בקושי בגלישה באתר או שיש לכם הצעה לשיפור הנגישות, נשמח לעמוד לרשותכם:
+                </p>
+                <ul class="space-y-1 text-brand-slate font-medium">
+                    <li><strong>איש קשר / רכז נגישות:</strong> אורי בכור</li>
+                    <li><strong>טלפון:</strong> <a href="tel:0542424647" class="text-brand-blue hover:underline" dir="ltr">054-2424647</a></li>
+                    <li><strong>דוא"ל:</strong> <a href="mailto:Ubv.desk@gmail.com" class="text-brand-blue hover:underline" dir="ltr">Ubv.desk@gmail.com</a></li>
+                    <li><strong>כתובת:</strong> היצירה 19, א.ת. רחובות</li>
+                </ul>
+                <p class="text-xs text-slate-400 pt-2 border-t border-slate-100">
+                    תאריך עדכון ההצהרה: דצמבר 2026
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = '972542424647';
+        const CART_KEY = 'ubv_store_cart_v1';
+        const CHECKOUT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbytXfqrrDqHFvubSODqpCFtAS6VUCy2pAGVmb-bt7n9-4RA7_LHxL3UKomLVPNddm4zfw/exec';
+
+        function makeSampleSvg(bg, accent, label, sub) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+                <rect width="600" height="420" fill="${bg}"/>
+                <circle cx="300" cy="180" r="95" fill="${accent}" opacity="0.14"/>
+                <rect x="235" y="125" width="130" height="110" rx="22" fill="${accent}"/>
+                <circle cx="275" cy="170" r="10" fill="#fff"/>
+                <circle cx="325" cy="170" r="10" fill="#fff"/>
+                <path d="M275 205 Q300 222 325 205" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <text x="300" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#435048">${label}</text>
+                <text x="300" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#5E6E64">${sub}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        const FALLBACK_PRODUCTS = [
+            {
+                id: 'ubv-cocube',
+                name: 'רובוט חינוכי CoCube',
+                category: 'רובוטיקה ותכנות',
+                price: 590,
+                description: 'רובוט קומפקטי וחכם ללימוד תכנות בלוקים (Scratch) ו-Python. מתאים לכיתות יסודי וחטיבה, כולל חיישנים מובנים ואפשרות חיבור להרחבות STEAM לפעילות חווייתית בכיתה ובבית.',
+                provider: 'UPAY',
+                paymentUrl: 'https://app.upay.co.il/',
+                image: makeSampleSvg('#E8F5FC', '#0091D5', 'CoCube Robot', 'UBV Robotics Edition')
+            },
+            {
+                id: 'ubv-logickey',
+                name: 'משחק חשיבה מרחבית Logic KEY',
+                category: 'חשיבה מתמטית',
+                price: 165,
+                description: 'משחק אתגר לוגי המפתח תפיסה מרחבית, פתרון בעיות ותכנון אסטרטגי. כולל כרטיסיות חידה ב-4 רמות קושי שונות – מתאים ללמידה עצמאית או קבוצתית.',
+                provider: 'Invoice4U',
+                paymentUrl: 'https://www.invoice4u.co.il/',
+                image: makeSampleSvg('#F2F5F3', '#435048', 'Logic KEY', 'Spatial Thinking Game')
+            }
+        ];
+
+        let products = [];
+        let cart = [];
+        let currentFontScale = 100;
+        let toastTimer = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            loadCart();
+            await loadProducts();
+            renderStore();
+            updateCartUI();
+            if (window.lucide) lucide.createIcons();
+
+            const productModal = document.getElementById('product-modal');
+            productModal.addEventListener('click', (e) => {
+                if (e.target === productModal) closeProductModal();
+            });
+
+            const cartDrawer = document.getElementById('cart-drawer');
+            cartDrawer.addEventListener('click', (e) => {
+                if (e.target === cartDrawer) closeCart();
+            });
+
+            const a11yModal = document.getElementById('a11y-statement-modal');
+            a11yModal.addEventListener('click', (e) => {
+                if (e.target === a11yModal) closeA11yStatement();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeProductModal();
+                    closeCart();
+                    closeA11yStatement();
+                    const panel = document.getElementById('a11y-panel');
+                    if (!panel.classList.contains('hidden')) toggleA11yPanel();
+                }
+            });
+        });
+
+        async function loadProducts() {
+            try {
+                const res = await fetch('./products.json?t=' + Date.now(), { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data)) {
+                        products = data;
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.info('products.json not found, using fallback sample products.');
+            }
+            products = FALLBACK_PRODUCTS;
+        }
+
+        function formatPrice(num) {
+            return '₪' + Number(num || 0).toLocaleString('he-IL');
+        }
+
+        function getFallbackImg() {
+            return makeSampleSvg('#F2F5F3', '#0091D5', 'UBV', 'Educational Product');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function escapeAttr(str) {
+            return String(str || '').replace(/"/g, '&quot;');
+        }
+
+        function renderStore() {
+            const grid = document.getElementById('products-grid');
+            const empty = document.getElementById('store-empty');
+            const countLabel = document.getElementById('store-count-label');
+
+            countLabel.textContent = products.length === 0
+                ? 'אין מוצרים כרגע'
+                : `מוצגים ${products.length} מוצרים`;
+
+            if (products.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = products.map(p => {
+                const imgSrc = p.image || getFallbackImg();
+                const catBadge = p.category
+                    ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-brand-blueLight text-brand-blue">${escapeHtml(p.category)}</span>`
+                    : '<span></span>';
+                const providerName = p.provider || 'UPAY';
+                const payLink = p.paymentUrl || p.payLink || '#';
+
+                return `
+                <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group">
+                    <div role="button" tabindex="0"
+                         onclick="openProductModal('${escapeAttr(p.id)}')"
+                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductModal('${escapeAttr(p.id)}');}"
+                         aria-label="פרטים נוספים על ${escapeAttr(p.name)}"
+                         class="cursor-pointer bg-slate-50 h-56 flex items-center justify-center p-5 overflow-hidden relative border-b border-slate-100">
+                        <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(p.name)}"
+                             onerror="this.src='${escapeAttr(getFallbackImg())}'"
+                             class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            ${catBadge}
+                            <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-brand-slate">${escapeHtml(providerName)}</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-slate group-hover:text-brand-blue transition-colors">
+                            <button type="button" onclick="openProductModal('${escapeAttr(p.id)}')" class="text-right hover:underline">
+                                ${escapeHtml(p.name)}
+                            </button>
+                        </h3>
+                        <p class="text-sm text-brand-slateLight mt-2 line-clamp-3 leading-relaxed flex-1">
+                            ${escapeHtml(p.shortDesc || p.description)}
+                        </p>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block leading-none mb-1">מחיר</span>
+                                <span class="text-2xl font-extrabold text-brand-slate">${formatPrice(p.price)}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="addToCart('${escapeAttr(p.id)}')"
+                                        aria-label="הוספת ${escapeAttr(p.name)} לסל הקניות"
+                                        class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-brand-blueLight hover:bg-brand-blue hover:text-white text-brand-blue font-bold text-sm transition-colors">
+                                    <i data-lucide="shopping-cart" class="w-4 h-4" aria-hidden="true"></i>
+                                    <span>הוספה</span>
+                                </button>
+                                <a href="${escapeAttr(payLink)}" target="_blank" rel="noopener noreferrer"
+                                   title="רכישה ישירה"
+                                   aria-label="רכישה ישירה של ${escapeAttr(p.name)}"
+                                   class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white shadow-sm transition-colors">
+                                    <i data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // Cart Functions
+        function loadCart() {
+            try {
+                const raw = localStorage.getItem(CART_KEY);
+                cart = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(cart)) cart = [];
+            } catch {
+                cart = [];
+            }
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem(CART_KEY, JSON.stringify(cart));
+            } catch {}
+        }
+
+        function addToCart(id) {
+            const p = products.find(x => String(x.id) === String(id));
+            if (!p) return;
+
+            const existing = cart.find(item => String(item.id) === String(id));
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: p.id,
+                    name: p.name,
+                    price: Number(p.price || 0),
+                    image: p.image || '',
+                    payLink: p.paymentUrl || p.payLink || '#',
+                    qty: 1
+                });
+            }
+            saveCart();
+            updateCartUI();
+            showToast(`"${p.name}" נוסף לסל`);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(x => String(x.id) === String(id));
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(x => String(x.id) !== String(id));
+            }
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(x => String(x.id) !== String(id));
+            saveCart();
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = [];
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('cart-total').textContent = formatPrice(totalPrice);
+
+            const itemsEl = document.getElementById('cart-items');
+            const actionsEl = document.getElementById('cart-actions');
+            const formEl = document.getElementById('checkout-form');
+            const clearBtn = document.getElementById('clear-cart-btn');
+            const errEl = document.getElementById('checkout-error');
+
+            errEl.classList.add('hidden');
+            errEl.textContent = '';
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = `
+                    <div class="text-center py-16 text-slate-400">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-3 opacity-50" aria-hidden="true"></i>
+                        <p class="font-semibold text-brand-slate">סל הקניות שלך ריק</p>
+                        <p class="text-xs mt-1">הוסיפו ערכות ומוצרים מהחנות</p>
+                    </div>`;
+                actionsEl.innerHTML = '';
+                formEl.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            formEl.classList.remove('hidden');
+            clearBtn.classList.remove('hidden');
+
+            itemsEl.innerHTML = cart.map(item => `
+                <div class="flex gap-3 bg-white border border-slate-200 rounded-2xl p-3 items-center">
+                    <img src="${escapeAttr(item.image || getFallbackImg())}" alt="${escapeAttr(item.name)}"
+                         onerror="this.src='${escapeAttr(getFallbackImg())}'"
+                         class="w-16 h-16 object-contain rounded-lg bg-slate-50 p-1 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-sm text-brand-slate truncate">${escapeHtml(item.name)}</h4>
+                        <div class="text-sm font-extrabold text-brand-blue mt-0.5">${formatPrice(item.price * item.qty)}</div>
+                        <div class="flex items-center justify-between mt-2">
+                            <div class="inline-flex items-center gap-2 bg-slate-100 rounded-lg px-2 py-1">
+                                <button type="button" onclick="changeQty('${escapeAttr(item.id)}', -1)" aria-label="הקטן כמות" class="w-5 h-5 flex items-center justify-center font-bold text-brand-slate hover:text-brand-blue">-</button>
+                                <span class="text-xs font-bold min-w-[16px] text-center">${item.qty}</span>
+                                <button type="button" onclick="changeQty('${escapeAttr(item.id)}', 1)" aria-label="הגדל כמות" class="w-5 h-5 flex items-center justify-center font-bold text-brand-slate hover:text-brand-blue">+</button>
+                            </div>
+                            <a href="${escapeAttr(item.payLink)}" target="_blank" rel="noopener noreferrer"
+                               class="text-xs font-bold text-brand-blue hover:underline">
+                                לתשלום ישיר
+                            </a>
+                        </div>
+                    </div>
+                    <button type="button" onclick="removeFromCart('${escapeAttr(item.id)}')" aria-label="הסר ${escapeAttr(item.name)} מהסל"
+                            class="text-slate-400 hover:text-red-500 p-1">
+                        <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            // Build WhatsApp message for backup
+            const lines = cart.map(item => `• ${item.name} × ${item.qty} (${formatPrice(item.price * item.qty)})`);
+            const waText = `שלום UBV! אשמח להזמין את המוצרים הבאים מהחנות:\n${lines.join('\n')}\n\nסה"כ: ${formatPrice(totalPrice)}\nאשמח לקבל קישור תשלום מרוכז. תודה!`;
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+
+            actionsEl.innerHTML = `
+                <button type="button" id="checkout-btn" onclick="submitUnifiedCheckout()"
+                        class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-bold text-sm shadow-sm transition-colors disabled:opacity-60">
+                    <i data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i>
+                    <span id="checkout-btn-text">מעבר לתשלום מאובטח לכל הסל</span>
+                </button>
+                <a href="${escapeAttr(waUrl)}" target="_blank" rel="noopener noreferrer"
+                   class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>שליחת הזמנה בוואטסאפ</span>
+                </a>`;
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        async function submitUnifiedCheckout() {
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const email = document.getElementById('cust-email').value.trim();
+            const errEl = document.getElementById('checkout-error');
+            const btn = document.getElementById('checkout-btn');
+            const btnText = document.getElementById('checkout-btn-text');
+
+            errEl.classList.add('hidden');
+            errEl.textContent = '';
+
+            if (!name || !phone || !email) {
+                errEl.textContent = 'נא למלא שם מלא, טלפון ודוא"ל לפני המעבר לתשלום.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            btn.disabled = true;
+            btnText.textContent = 'מייצר קישור תשלום מאובטח...';
+
+            try {
+                const payload = {
+                    items: cart.map(item => ({
+                        id: item.id,
+                        name: item.name,
+                        price: item.price,
+                        qty: item.qty
+                    })),
+                    customer: { name, phone, email }
+                };
+
+                const res = await fetch(CHECKOUT_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+
+                if (data && data.ok && data.paymentUrl) {
+                    window.location.href = data.paymentUrl;
+                    return;
+                } else {
+                    errEl.textContent = (data && data.error) ? data.error : 'לא ניתן לייצר קישור תשלום כרגע. ניתן לשלוח הזמנה בוואטסאפ.';
+                    errEl.classList.remove('hidden');
+                }
+            } catch (err) {
+                errEl.textContent = 'שגיאה בחיבור למערכת הסליקה. נסו שוב או שלחו הזמנה בוואטסאפ.';
+                errEl.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btnText.textContent = 'מעבר לתשלום מאובטח לכל הסל';
+            }
+        }
+
+        function openCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        function openProductModal(id) {
+            const p = products.find(x => String(x.id) === String(id));
+            if (!p) return;
+
+            const modalImg = document.getElementById('modal-img');
+            modalImg.src = p.image || getFallbackImg();
+            modalImg.alt = p.name;
+            modalImg.onerror = () => { modalImg.src = getFallbackImg(); };
+
+            document.getElementById('modal-title').textContent = p.name;
+            document.getElementById('modal-price').textContent = formatPrice(p.price);
+            document.getElementById('modal-desc').textContent = p.description;
+
+            const catEl = document.getElementById('modal-category');
+            if (p.category) {
+                catEl.textContent = p.category;
+                catEl.classList.remove('hidden');
+            } else {
+                catEl.classList.add('hidden');
+            }
+
+            document.getElementById('modal-provider').textContent = 'תשלום דרך ' + (p.provider || 'UPAY');
+            document.getElementById('modal-pay-btn').href = p.paymentUrl || p.payLink || '#';
+            document.getElementById('modal-add-cart-btn').onclick = () => {
+                addToCart(p.id);
+                closeProductModal();
+                openCart();
+            };
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Accessibility Functions
+        function toggleA11yPanel() {
+            const panel = document.getElementById('a11y-panel');
+            const btn = document.getElementById('a11y-toggle-btn');
+            const isHidden = panel.classList.toggle('hidden');
+            btn.setAttribute('aria-expanded', String(!isHidden));
+        }
+
+        function changeFontSize(delta) {
+            currentFontScale = Math.min(140, Math.max(85, currentFontScale + delta * 10));
+            document.documentElement.style.fontSize = currentFontScale + '%';
+        }
+
+        function toggleA11yClass(cls) {
+            document.documentElement.classList.toggle(cls);
+        }
+
+        function resetA11y() {
+            currentFontScale = 100;
+            document.documentElement.style.fontSize = '';
+            document.documentElement.classList.remove(
+                'a11y-high-contrast',
+                'a11y-grayscale',
+                'a11y-highlight-links',
+                'a11y-readable-font'
+            );
+        }
+
+        function openA11yStatement() {
+            const modal = document.getElementById('a11y-statement-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeA11yStatement() {
+            const modal = document.getElementById('a11y-statement-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+    </script>
+</body>
+</html>
