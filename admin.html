@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ניהול מוצרים | UBV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#0091D5',
+              blueDark: '#0077B3',
+              dark: '#435048',
+              light: '#F4F8FA'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Heebo', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="ubv-logo.png" alt="UBV Logo" class="h-10 w-auto object-contain" onerror="this.style.display='none'">
+        <div>
+          <h1 class="text-lg font-bold text-brand-dark leading-tight">ממשק ניהול מוצרים</h1>
+          <p class="text-xs text-slate-500">UBV - יו.בי.וי. מייזמים חינוכיים</p>
+        </div>
+      </div>
+      <a href="index.html" target="_blank" class="text-sm font-medium text-brand-blue hover:text-brand-blueDark flex items-center gap-1.5 bg-sky-50 px-3 py-1.5 rounded-lg transition">
+        <span>צפייה בחנות</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Status Banner -->
+    <div id="statusBanner" class="hidden rounded-xl p-4 text-sm font-medium flex items-center justify-between shadow-sm">
+      <span id="statusText"></span>
+      <button onclick="hideStatus()" class="text-current opacity-70 hover:opacity-100 font-bold px-2">✕</button>
+    </div>
+
+    <!-- GitHub Sync Card -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+        <div>
+          <h2 class="text-lg font-bold text-brand-dark">חיבור וסנכרון ל-GitHub</h2>
+          <p class="text-sm text-slate-500">שמירת המוצרים ישירות לקובץ <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">products.json</code> בריפוזיטורי שלך</p>
+        </div>
+        <span id="unsavedBadge" class="hidden inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1.5 rounded-full">
+          <span>יש שינויים שלא פורסמו</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">בעל הריפוזיטורי (Owner)</label>
+          <input id="ghOwner" type="text" value="ubversity-oss" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none" dir="ltr">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">שם הריפוזיטורי (Repo)</label>
+          <input id="ghRepo" type="text" value="UBV-PROD" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none" dir="ltr">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">ענף (Branch)</label>
+          <input id="ghBranch" type="text" value="main" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none" dir="ltr">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">נתיב קובץ (File Path)</label>
+          <input id="ghPath" type="text" value="products.json" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none" dir="ltr">
+        </div>
+      </div>
+
+      <div class="mb-5">
+        <label class="block text-xs font-semibold text-slate-600 mb-1">GitHub Personal Access Token (נשמר מקומית בדפדפן שלך בלבד)</label>
+        <div class="flex gap-2">
+          <input id="ghToken" type="password" placeholder="ghp_..." class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none" dir="ltr" oninput="saveTokenLocally()">
+          <button onclick="clearToken()" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition">נקה טוקן</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="loadFromGitHub()" class="bg-brand-dark hover:bg-slate-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-sm">
+            <span>טען מוצרים מ-GitHub</span>
+          </button>
+          <button onclick="publishToGitHub()" class="bg-brand-blue hover:bg-brand-blueDark text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition flex items-center gap-2 shadow-sm">
+            <span>פרסם שינויים ל-GitHub</span>
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportJson()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium px-3.5 py-2 rounded-xl transition">
+            הורד products.json
+          </button>
+          <label class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium px-3.5 py-2 rounded-xl transition cursor-pointer">
+            ייבוא מקובץ JSON
+            <input type="file" accept=".json" class="hidden" onchange="importJson(event)">
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-xl font-bold text-brand-dark">ניהול מוצרים</h2>
+          <p class="text-sm text-slate-500">סה"כ <span id="productCount">0</span> מוצרים</p>
+        </div>
+        <button onclick="openProductModal()" class="bg-brand-blue hover:bg-brand-blueDark text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2">
+          <span>+ הוסף מוצר חדש</span>
+        </button>
+      </div>
+
+      <div id="productsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Modal -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+        <h3 id="modalTitle" class="text-lg font-bold text-brand-dark">הוספת מוצר</h3>
+        <button onclick="closeProductModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">✕</button>
+      </div>
+
+      <form id="productForm" onsubmit="saveProduct(event)" class="p-6 space-y-4">
+        <input type="hidden" id="editIndex" value="-1">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-semibold text-slate-700 mb-1">שם המוצר *</label>
+            <input id="prodName" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-blue outline-none">
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">מחיר (₪) *</label>
+            <input id="prodPrice" type="number" step="0.01" min="0" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-blue outline-none">
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">קטגוריה / תגית</label>
+            <input id="prodCategory" type="text" placeholder="למשל: רובוטיקה / STEM" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-blue outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">תיאור קצר (לכרטיסיית המוצר)</label>
+          <input id="prodShortDesc" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-blue outline-none">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">תיאור מלא</label>
+          <textarea id="prodDesc" rows="5" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-blue outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-semibold text-slate-700 mb-1">קישור לתשלום (UPAY / Invoice4U) *</label>
+            <input id="prodPaymentUrl" type="url" required placeholder="https://..." dir="ltr" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-blue outline-none">
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">קישור לתמונה (URL)</label>
+            <input id="prodImageUrl" type="text" placeholder="https://... או העלאה מהמחשב" dir="ltr" oninput="updatePreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-blue outline-none">
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">או העלה תמונה מהמחשב</label>
+            <input id="prodImageFile" type="file" accept="image/*" onchange="handleImageUpload(event)" class="w-full text-xs text-slate-500 file:mr-0 file:ml-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-50 file:text-brand-blue hover:file:bg-sky-100">
+          </div>
+        </div>
+
+        <div id="imagePreviewWrap" class="hidden pt-2">
+          <img id="imagePreview" src="" alt="תצוגה מקדימה" class="h-32 w-auto rounded-xl border border-slate-200 object-contain bg-slate-50 p-1">
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+          <button type="button" onclick="closeProductModal()" class="px-5 py-2.5 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">ביטול</button>
+          <button type="submit" class="px-6 py-2.5 text-sm font-semibold text-white bg-brand-blue hover:bg-brand-blueDark rounded-xl shadow-sm transition">שמור מוצר</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let products = [];
+    let hasUnsavedChanges = false;
+
+    function getGitHubConfig() {
+      return {
+        owner: document.getElementById('ghOwner')?.value?.trim() || 'ubversity-oss',
+        repo: document.getElementById('ghRepo')?.value?.trim() || 'UBV-PROD',
+        branch: document.getElementById('ghBranch')?.value?.trim() || 'main',
+        path: document.getElementById('ghPath')?.value?.trim() || 'products.json',
+        token: (document.getElementById('ghToken')?.value || localStorage.getItem('ubv_gh_token') || '').trim()
+      };
+    }
+
+    function showStatus(msg, type = 'info') {
+      const banner = document.getElementById('statusBanner');
+      const text = document.getElementById('statusText');
+      banner.className = 'rounded-xl p-4 text-sm font-medium flex items-center justify-between shadow-sm ';
+      if (type === 'success') banner.className += 'bg-emerald-50 text-emerald-800 border border-emerald-200';
+      else if (type === 'error') banner.className += 'bg-rose-50 text-rose-800 border border-rose-200';
+      else banner.className += 'bg-sky-50 text-sky-800 border border-sky-200';
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function hideStatus() {
+      document.getElementById('statusBanner').classList.add('hidden');
+    }
+
+    function markUnsaved(flag) {
+      hasUnsavedChanges = flag;
+      document.getElementById('unsavedBadge').classList.toggle('hidden', !flag);
+    }
+
+    function saveTokenLocally() {
+      const val = document.getElementById('ghToken').value.trim();
+      if (val) localStorage.setItem('ubv_gh_token', val);
+    }
+
+    function clearToken() {
+      localStorage.removeItem('ubv_gh_token');
+      document.getElementById('ghToken').value = '';
+      showStatus('הטוקן נוקה מהדפדפן.', 'info');
+    }
+
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function base64ToUtf8(b64) {
+      return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+    }
+
+    async function fetchFreshSha(cfg) {
+      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
+      const res = await fetch(url, {
+        cache: 'no-store',
+        headers: {
+          'Authorization': `token ${cfg.token}`,
+          'Accept': 'application/vnd.github.v3+json'
+        }
+      });
+      if (res.status === 404) return null;
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `שגיאה בקבלת מידע מ-GitHub (${res.status})`);
+      }
+      const data = await res.json();
+      return data.sha || null;
+    }
+
+    async function loadFromGitHub() {
+      const cfg = getGitHubConfig();
+      if (!cfg.token) {
+        showStatus('נא להזין GitHub Personal Access Token לפני הטעינה.', 'error');
+        return;
+      }
+      try {
+        showStatus('טוען מוצרים מ-GitHub...', 'info');
+        const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
+        const res = await fetch(url, {
+          cache: 'no-store',
+          headers: {
+            'Authorization': `token ${cfg.token}`,
+            'Accept': 'application/vnd.github.v3+json'
+          }
+        });
+        if (res.status === 404) {
+          products = [];
+          renderProducts();
+          showStatus('הקובץ products.json עדיין לא קיים בריפוזיטורי. הוסף מוצר ופרסם כדי ליצור אותו.', 'info');
+          return;
+        }
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.message || `HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const jsonStr = base64ToUtf8(data.content || '');
+        const parsed = JSON.parse(jsonStr);
+        products = Array.isArray(parsed) ? parsed : (parsed.products || []);
+        markUnsaved(false);
+        renderProducts();
+        showStatus(`נטענו בהצלחה ${products.length} מוצרים מ-GitHub!`, 'success');
+      } catch (e) {
+        showStatus(`שגיאה בטעינה מ-GitHub: ${e.message}`, 'error');
+      }
+    }
+
+    async function publishToGitHub(isRetry = false) {
+      const cfg = getGitHubConfig();
+      if (!cfg.token) {
+        showStatus('נא להזין GitHub Personal Access Token לפני הפרסום.', 'error');
+        return;
+      }
+      try {
+        showStatus('שומר ומפרסם שינויים ל-GitHub...', 'info');
+        const freshSha = await fetchFreshSha(cfg);
+        const contentB64 = utf8ToBase64(JSON.stringify(products, null, 2));
+        const body = {
+          message: `עדכון מוצרים (${products.length} מוצרים) מממשק הניהול`,
+          content: contentB64,
+          branch: cfg.branch
+        };
+        if (freshSha) body.sha = freshSha;
+
+        const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}`;
+        const res = await fetch(url, {
+          method: 'PUT',
+          cache: 'no-store',
+          headers: {
+            'Authorization': `token ${cfg.token}`,
+            'Accept': 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+
+        if ((res.status === 409 || res.status === 422) && !isRetry) {
+          return await publishToGitHub(true);
+        }
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.message || `HTTP ${res.status}`);
+        }
+
+        markUnsaved(false);
+        showStatus('המוצרים פורסמו בהצלחה ל-GitHub! האתר יתעדכן תוך כדקה.', 'success');
+      } catch (e) {
+        showStatus(`שגיאה בפרסום ל-GitHub: ${e.message}`, 'error');
+      }
+    }
+
+    function renderProducts() {
+      const list = document.getElementById('productsList');
+      document.getElementById('productCount').textContent = products.length;
+      if (products.length === 0) {
+        list.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500">אין מוצרים עדיין. לחץ על "הוסף מוצר חדש" כדי להתחיל.</div>`;
+        return;
+      }
+      list.innerHTML = products.map((p, i) => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
+          <div class="h-44 bg-slate-100 flex items-center justify-center overflow-hidden p-2 relative">
+            ${p.image ? `<img src="${p.image}" alt="${p.name}" class="h-full w-full object-contain">` : `<span class="text-slate-400 text-sm">אין תמונה</span>`}
+            <span class="absolute top-2 right-2 bg-white/90 text-xs font-bold text-slate-600 px-2 py-0.5 rounded-full shadow">#${i + 1}</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <h3 class="font-bold text-brand-dark">${p.name || ''}</h3>
+              <span class="font-extrabold text-brand-blue whitespace-nowrap">₪${Number(p.price || 0).toLocaleString()}</span>
+            </div>
+            ${p.category ? `<span class="text-xs text-slate-500 mb-2">${p.category}</span>` : ''}
+            <p class="text-sm text-slate-600 line-clamp-2 mb-4 flex-1">${p.shortDesc || p.description || ''}</p>
+            <div class="flex gap-2 pt-3 border-t border-slate-100">
+              <button onclick="openProductModal(${i})" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold py-2 rounded-lg transition">ערוך</button>
+              <button onclick="deleteProduct(${i})" class="px-3 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold py-2 rounded-lg transition">מחק</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openProductModal(index = -1) {
+      document.getElementById('editIndex').value = index;
+      const form = document.getElementById('productForm');
+      form.reset();
+      if (index >= 0) {
+        const p = products[index];
+        document.getElementById('modalTitle').textContent = 'עריכת מוצר';
+        document.getElementById('prodName').value = p.name || '';
+        document.getElementById('prodPrice').value = p.price || '';
+        document.getElementById('prodCategory').value = p.category || '';
+        document.getElementById('prodShortDesc').value = p.shortDesc || '';
+        document.getElementById('prodDesc').value = p.description || '';
+        document.getElementById('prodPaymentUrl').value = p.paymentUrl || '';
+        document.getElementById('prodImageUrl').value = p.image || '';
+      } else {
+        document.getElementById('modalTitle').textContent = 'הוספת מוצר חדש';
+      }
+      updatePreview();
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+    }
+
+    function updatePreview() {
+      const url = document.getElementById('prodImageUrl').value.trim();
+      const wrap = document.getElementById('imagePreviewWrap');
+      const img = document.getElementById('imagePreview');
+      if (url) {
+        img.src = url;
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+      }
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 800;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          document.getElementById('prodImageUrl').value = canvas.toDataURL('image/jpeg', 0.8);
+          updatePreview();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('editIndex').value, 10);
+      const item = {
+        id: idx >= 0 && products[idx].id ? products[idx].id : 'prod-' + Date.now(),
+        name: document.getElementById('prodName').value.trim(),
+        price: parseFloat(document.getElementById('prodPrice').value),
+        category: document.getElementById('prodCategory').value.trim(),
+        shortDesc: document.getElementById('prodShortDesc').value.trim(),
+        description: document.getElementById('prodDesc').value.trim(),
+        paymentUrl: document.getElementById('prodPaymentUrl').value.trim(),
+        image: document.getElementById('prodImageUrl').value.trim()
+      };
+      if (idx >= 0) products[idx] = item;
+      else products.push(item);
+
+      markUnsaved(true);
+      renderProducts();
+      closeProductModal();
+      showStatus('המוצר נשמר מקומית. לחץ על "פרסם שינויים ל-GitHub" כדי לעדכן את האתר.', 'info');
+    }
+
+    function deleteProduct(index) {
+      if (!confirm('למחוק את המוצר מהרשימה?')) return;
+      products.splice(index, 1);
+      markUnsaved(true);
+      renderProducts();
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'products.json';
+      a.click();
+    }
+
+    function importJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          products = Array.isArray(parsed) ? parsed : (parsed.products || []);
+          markUnsaved(true);
+          renderProducts();
+          showStatus(`יובאו ${products.length} מוצרים מהקובץ.`, 'success');
+        } catch (err) {
+          showStatus('קובץ JSON לא תקין.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedToken = localStorage.getItem('ubv_gh_token');
+      if (savedToken) {
+        document.getElementById('ghToken').value = savedToken;
+        loadFromGitHub();
+      } else {
+        renderProducts();
+      }
+    });
+  </script>
+</body>
+</html>
