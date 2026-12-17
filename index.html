@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>חנות UBV | יו.בי.וי. מייזמים חינוכיים</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Heebo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heebo: ['Heebo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0091D5',
+                            blueHover: '#007AB3',
+                            blueLight: '#E8F5FC',
+                            slate: '#435048',
+                            slateLight: '#5E6E64',
+                            bg: '#F7F9FA',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #F7F9FA;
+            color: #435048;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand-blueLight selection:text-brand-blue">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200/80 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="./" class="flex items-center gap-3 text-right group focus:outline-none">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0">
+                    <!-- Tries local ubv-logo.png first, falls back to inline SVG recreation -->
+                    <img id="header-logo-img" src="./ubv-logo.png" alt="UBV Logo"
+                         class="w-full h-full object-contain"
+                         onerror="this.classList.add('hidden'); document.getElementById('header-logo
